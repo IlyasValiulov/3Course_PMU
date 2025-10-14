@@ -45,4 +45,4 @@ app.*.map.json
 /android/app/release
 
 #Project properties
-properties.dart
+lib/properties.dart
