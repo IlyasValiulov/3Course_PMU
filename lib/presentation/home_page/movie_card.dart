@@ -1,31 +1,23 @@
 part of "home_page.dart";
 
-typedef OnLikeCallback = void Function(String title, bool isLiked)?;
+typedef OnLikeCallback = void Function(String? id, String title, bool isLiked)?;
 
-class MovieCard extends StatefulWidget {
+class MovieCard extends StatelessWidget {
   final MovieData movie;
   final OnLikeCallback onLike;
   final VoidCallback? onTap;
+  final bool isLiked;
+  final String? id;
 
-  const MovieCard({super.key, required this.movie, this.onLike, this.onTap,});
+  const MovieCard({super.key, required this.movie, this.onLike, this.onTap, this.id, this.isLiked = false,});
 
-  @override
-  State<MovieCard> createState() => MovieCardState();
-}
-
-class MovieCardState extends State<MovieCard> {
-  bool isLiked = false;
-
-  @override
+   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: widget.onTap,
+      onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(
-            color: Colors.grey.shade400,
-            width: 1,
-          ),
+          border: Border.all(color: Colors.grey.shade400, width: 1),
           borderRadius: BorderRadius.circular(8),
         ),
         margin: EdgeInsets.only(top: 20.0, left: 10.0, right: 10.0),
@@ -34,7 +26,7 @@ class MovieCardState extends State<MovieCard> {
           child: Column(
             children: [
               Image.network(
-                widget.movie.imageUrl!,
+                movie.imageUrl!,
                 width: 500,
                 height: 450,
                 fit: BoxFit.fill,
@@ -47,7 +39,7 @@ class MovieCardState extends State<MovieCard> {
                   children: [
                     Expanded(
                       child: Text(
-                        widget.movie.title,
+                        movie.title,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 28.0,
@@ -57,23 +49,21 @@ class MovieCardState extends State<MovieCard> {
                     ),
 
                     GestureDetector(
-                      onTap: () {
-                        setState(() => isLiked = !isLiked);
-                        widget.onLike?.call(widget.movie.title, isLiked);
-                      },
+                      onTap: () => onLike?.call(movie.id, movie.title, isLiked),
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 200),
                         child: isLiked
                             ? const Icon(
-                          Icons.favorite,
-                          size: 34.0,
-                          color: Colors.redAccent,
-                          key: ValueKey<int>(0),
-                        ) : const Icon(
-                          Icons.favorite_border,
-                          size: 34.0,
-                          key: ValueKey<int>(1),
-                        ),
+                                Icons.favorite,
+                                size: 34.0,
+                                color: Colors.redAccent,
+                                key: ValueKey<int>(0),
+                              )
+                            : const Icon(
+                                Icons.favorite_border,
+                                size: 34.0,
+                                key: ValueKey<int>(1),
+                              ),
                       ),
                     ),
                   ],
@@ -84,11 +74,9 @@ class MovieCardState extends State<MovieCard> {
                 children: [
                   Expanded(
                     child: Text(
-                      widget.movie.description!,
+                      movie.description!,
                       softWrap: true,
-                      style: TextStyle(
-                        fontSize: 15.0,
-                      ),
+                      style: TextStyle(fontSize: 15.0),
                     ),
                   ),
                 ],

@@ -9,7 +9,8 @@ class MoviesDto {
 
   const MoviesDto({this.data});
 
-  factory MoviesDto.fromJson(Map<String, dynamic> json) => _$MoviesDtoFromJson(json);
+  factory MoviesDto.fromJson(Map<String, dynamic> json) =>
+      _$MoviesDtoFromJson(json);
 }
 
 @JsonSerializable(createToJson: false)
@@ -21,7 +22,15 @@ class MovieDataDto {
   final String? posterUrl;
   final String? type;
 
-  const MovieDataDto({this.kinopoiskId, this.nameOriginal, this.nameRu, this.nameEn, this.posterUrl, this.type});
+  const MovieDataDto({
+    this.kinopoiskId,
+    this.nameOriginal,
+    this.nameRu,
+    this.nameEn,
+    this.posterUrl,
+    this.type,
+  });
 
-  factory MovieDataDto.fromJson(Map<String, dynamic> json) => _$MovieDataDtoFromJson(json);
+  factory MovieDataDto.fromJson(Map<String, dynamic> json) =>
+      _$MovieDataDtoFromJson(json);
 }

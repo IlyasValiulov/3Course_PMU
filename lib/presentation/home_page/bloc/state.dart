@@ -5,20 +5,13 @@ class HomeState extends Equatable {
   final List<MovieData>? data;
   final bool isLoading;
 
-  const HomeState({this.data, this.isLoading = false, });
+  const HomeState({this.data, this.isLoading = false});
 
-  HomeState copyWith({
-    List<MovieData>? data,
-    bool? isLoading,
-  }) =>
-      HomeState(
-        data: data ?? this.data,
-        isLoading: isLoading ?? this.isLoading,
-      );
+  HomeState copyWith({List<MovieData>? data, bool? isLoading}) => HomeState(
+    data: data ?? this.data,
+    isLoading: isLoading ?? this.isLoading,
+  );
 
   @override
-  List<Object?> get props => [
-    data,
-    isLoading,
-  ];
+  List<Object?> get props => [data, isLoading];
 }

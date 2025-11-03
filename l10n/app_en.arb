@@ -1,0 +1,7 @@
+{
+    "@@locale": "en",
+    "search": "Searching films",
+    "liked": "Added to favorites",
+    "disliked": "Removed from favorites",
+    "unavailable": "Unfortunately, the movie is unavailable"
+}
