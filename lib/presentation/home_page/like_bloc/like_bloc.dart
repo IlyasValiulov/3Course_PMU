@@ -1,35 +1,46 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'like_database.dart';
 import 'like_event.dart';
 import 'like_state.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-const String _likedPrefsKey = 'liked';
 
 class LikeBloc extends Bloc<LikeEvent, LikeState> {
+  final LikeDatabase _database = LikeDatabase();
+
   LikeBloc() : super(const LikeState(likedIds: [])) {
     on<ChangeLikeEvent>(_onChangeLike);
     on<LoadLikesEvent>(_onLoadLikes);
   }
 
   Future<void> _onLoadLikes(LoadLikesEvent event, Emitter<LikeState> emit) async {
-    final prefs = await SharedPreferences.getInstance();
-    final data = prefs.getStringList(_likedPrefsKey);
-
-    emit(state.copyWith(likedIds: data));
+    try {
+      final likedIds = await _database.getAllLikeIds();
+      emit(state.copyWith(likedIds: likedIds));
+    } catch (e) {
+      emit(state.copyWith(likedIds: []));
+    }
   }
 
   Future<void> _onChangeLike(ChangeLikeEvent event, Emitter<LikeState> emit) async {
-    final updatedList = List<String>.from(state.likedIds ?? []);
+    try {
+      final currentLikedIds = state.likedIds ?? [];
+      final isCurrentlyLiked = currentLikedIds.contains(event.id);
 
-    if (updatedList.contains(event.id)) {
-      updatedList.remove(event.id);
-    } else {
-      updatedList.add(event.id);
+      if (isCurrentlyLiked) {
+        await _database.deleteLike(event.id);
+      } else {
+        await _database.insertLike(event.id);
+      }
+
+      final updatedLikedIds = await _database.getAllLikeIds();
+      emit(state.copyWith(likedIds: updatedLikedIds));
+    } catch (e) {
+      emit(state.copyWith(likedIds: []));
     }
+  }
 
-    final prefs = await SharedPreferences.getInstance();
-    prefs.setStringList(_likedPrefsKey, updatedList);
-
-    emit(state.copyWith(likedIds: updatedList));
+  @override
+  Future<void> close() {
+    _database.close();
+    return super.close();
   }
 }
